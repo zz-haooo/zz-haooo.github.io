@@ -15,7 +15,9 @@
       {%- endif -%}
     {%- endif -%}
     {%- unless forloop.first -%}, {% endunless -%}
-    {%- if author_is_self -%}
+    {%- if author.last == 'others' -%}
+      et al.
+    {%- elsif author_is_self -%}
       <strong>{{ author.first | escape }} {{ author_last_html }}</strong>
     {%- else -%}
       {{ author.first | escape }} {{ author_last_html }}
@@ -86,8 +88,8 @@
   <p class="pub-meta">
     {% if pub_venue -%}
       <span class="pub-venue-full{% if pub_venue_highlight %} pub-venue-highlight{% endif %}">{{ pub_venue }}</span>
-    {%- endif %}
-    {% if entry.year -%}
+    {%- endif -%}
+    {%- if entry.year -%}
       <span class="pub-date">
         {%- if pub_venue %}, {% endif -%}
         {{- entry.year -}}
