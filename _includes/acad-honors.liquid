@@ -1,0 +1,15 @@
+{% assign acad_home = site.pages | where: 'permalink', '/' | first %}
+{% assign acad_honors = acad_home.honors_awards %}
+{% if acad_honors != blank %}
+  <ul class="honors-list">
+    {% for item in acad_honors %}
+      <li>
+        {% if item.highlight %}
+          <span class="award-highlight">{{ item.title | escape }}</span>
+        {% else %}
+          {{ item.title | escape }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

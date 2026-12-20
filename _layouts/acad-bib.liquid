@@ -1,0 +1,122 @@
+---
+---
+{%- comment -%}
+  Keep Scholar's parsed author_array and the self-name filters from bib.liquid.
+  Never format the raw entry.author string or truncate the author list.
+{%- endcomment -%}
+{%- capture pub_authors -%}
+  {%- for author in entry.author_array -%}
+    {%- assign author_is_self = false -%}
+    {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+    {%- assign author_last_html = author.last | escape | regex_replace: '([*∗†‡§¶‖^]+)', '<sup>\1</sup>' -%}
+    {%- if site.scholar.last_name contains author_last_name -%}
+      {%- if site.scholar.first_name contains author.first -%}
+        {%- assign author_is_self = true -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- unless forloop.first -%}, {% endunless -%}
+    {%- if author_is_self -%}
+      <strong>{{ author.first | escape }} {{ author_last_html }}</strong>
+    {%- else -%}
+      {{ author.first | escape }} {{ author_last_html }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign pub_venue = entry.booktitle | default: entry.journal | default: entry.school -%}
+{%- assign pub_venue_lower = pub_venue | downcase -%}
+{%- assign pub_venue_highlight = false -%}
+{%- if pub_venue_lower contains 'award' or pub_venue_lower contains 'oral' -%}
+  {%- assign pub_venue_highlight = true -%}
+{%- endif -%}
+{%- assign pub_pdf = null -%}
+{%- if entry.pdf and entry.pdf != empty -%}
+  {%- assign pdf_start = entry.pdf | slice: 0, 1 -%}
+  {%- if entry.pdf contains '://' or pdf_start == '/' -%}
+    {%- assign pub_pdf = entry.pdf -%}
+    {%- unless entry.pdf contains '://' -%}
+      {%- assign pub_pdf = pub_pdf | relative_url -%}
+    {%- endunless -%}
+  {%- else -%}
+    {%- assign pub_pdf = entry.pdf | prepend: '/assets/pdf/' | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign pub_url = null -%}
+{%- if entry.html and entry.html != empty -%}
+  {%- assign html_start = entry.html | slice: 0, 1 -%}
+  {%- if entry.html contains '://' -%}
+    {%- assign pub_url = entry.html -%}
+  {%- elsif html_start == '/' -%}
+    {%- assign pub_url = entry.html | relative_url -%}
+  {%- else -%}
+    {%- assign pub_url = entry.html | prepend: '/assets/html/' | relative_url -%}
+  {%- endif -%}
+{%- elsif entry.doi and entry.doi != empty -%}
+  {%- assign pub_url = entry.doi | prepend: 'https://doi.org/' -%}
+{%- elsif entry.arxiv and entry.arxiv != empty -%}
+  {%- assign pub_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- elsif pub_pdf -%}
+  {%- assign pub_url = pub_pdf -%}
+{%- else -%}
+  {%- assign pub_url = entry.key | uri_escape | prepend: '#' -%}
+{%- endif -%}
+{%- capture pub_search -%}
+  {{ entry.key }} {{ entry.title | strip_html }} {{ pub_authors | strip_html }} {{ entry.abbr }} {{ entry.year }}
+  {{ pub_venue | strip_html }} {{ entry.award | strip_html }} {{ entry.annotation | strip_html }} {{ entry.abstract | strip_html }}
+{%- endcapture -%}
+<article
+  class="pub-entry"
+  id="{{ entry.key | escape }}"
+  data-pub-key="{{ entry.key | escape }}"
+  data-pub-search="{{ pub_search | normalize_whitespace | escape }}"
+>
+  <div class="pub-heading">
+    <span class="pub-venue">
+      {% if entry.abbr -%}
+        <span class="pub-badge">{{ entry.abbr }}</span>
+      {%- endif %}
+      {% if entry.year -%}
+        <span class="pub-year">{{ entry.year }}</span>
+      {%- endif %}
+    </span>
+    <h3 class="pub-title">
+      <a href="{{ pub_url | escape }}" rel="noopener">{{ entry.title }}</a>
+    </h3>
+  </div>
+  <p class="pub-authors">{{ pub_authors }}</p>
+  <p class="pub-meta">
+    {% if pub_venue -%}
+      <span class="pub-venue-full{% if pub_venue_highlight %} pub-venue-highlight{% endif %}">{{ pub_venue }}</span>
+    {%- endif %}
+    {% if entry.year -%}
+      <span class="pub-date">
+        {%- if pub_venue %}, {% endif -%}
+        {{- entry.year -}}
+      </span>
+    {%- endif %}
+    {% if entry.award -%}
+      <span class="pub-award">{{ entry.award | strip_html }}</span>
+    {%- endif %}
+  </p>
+  {% if entry.annotation %}
+    <p class="pub-contribution">{{ entry.annotation | strip_html }}</p>
+  {% endif %}
+  {% if entry.note %}
+    <p class="pub-note">{{ entry.note }}</p>
+  {% endif %}
+  {% if entry.code or pub_pdf %}
+    <div class="pub-links">
+      {% if entry.code and entry.code != empty -%}
+        <a href="{{ entry.code | escape }}" rel="noopener">Code</a>
+      {%- endif %}
+      {% if pub_pdf -%}
+        <a href="{{ pub_pdf | escape }}" rel="noopener">PDF</a>
+      {%- endif %}
+    </div>
+  {% endif %}
+  {% if entry.abstract %}
+    <details class="pub-abstract">
+      <summary>Abstract</summary>
+      <div class="pub-abstract-content">{{ entry.abstract }}</div>
+    </details>
+  {% endif %}
+</article>

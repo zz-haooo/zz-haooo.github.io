@@ -1,0 +1,12 @@
+{% assign acad_home = site.pages | where: 'permalink', '/' | first %}
+{% assign acad_service = acad_home.academic_service %}
+{% if acad_service.reviewers != blank or acad_service.pc_members != blank %}
+  <ul class="service-list">
+    {% if acad_service.reviewers != blank %}
+      <li><strong>Reviewer:</strong> {{ acad_service.reviewers | join: ', ' | escape }}</li>
+    {% endif %}
+    {% if acad_service.pc_members != blank %}
+      <li><strong>SPC:</strong> {{ acad_service.pc_members | join: ', ' | escape }}</li>
+    {% endif %}
+  </ul>
+{% endif %}

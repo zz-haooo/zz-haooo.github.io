@@ -1,0 +1,51 @@
+{% assign acad_news = site.news | sort: 'date' | reverse %}
+{% assign acad_news_count = acad_news | size %}
+{% assign acad_visible_count = acad_news_count %}
+{% if include.limit == true %}
+  {% assign acad_visible_count = 3 %}
+{% endif %}
+{% if acad_news_count > 0 %}
+  <ul class="news-list">
+    {% for item in acad_news limit: acad_visible_count %}
+      <li class="news-item">
+        <time
+          class="news-date"
+          datetime="{% if item.date_precision == 'month' %}{{ item.date | date: '%Y-%m' }}{% else %}{{ item.date | date_to_xmlschema }}{% endif %}"
+        >
+          {{- item.date | date: '%Y.%m' -}}
+        </time>
+        <div class="news-content">
+          {% if item.inline %}
+            {{ item.content | markdownify | emojify }}
+          {% else %}
+            <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if include.limit == true and acad_news_count > acad_visible_count %}
+    <details class="news-archive">
+      <summary>Earlier news</summary>
+      <ul class="news-list">
+        {% for item in acad_news offset: acad_visible_count %}
+          <li class="news-item">
+            <time
+              class="news-date"
+              datetime="{% if item.date_precision == 'month' %}{{ item.date | date: '%Y-%m' }}{% else %}{{ item.date | date_to_xmlschema }}{% endif %}"
+            >
+              {{- item.date | date: '%Y.%m' -}}
+            </time>
+            <div class="news-content">
+              {% if item.inline %}
+                {{ item.content | markdownify | emojify }}
+              {% else %}
+                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+{% endif %}

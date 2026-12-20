@@ -1,0 +1,20 @@
+{% assign acad_projects = site.projects | sort: 'importance' %}
+<ul class="project-list">
+  {% for project in acad_projects %}
+    <li class="project-item">
+      <div class="project-heading">
+        <a class="project-title" href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+        {% if project.repository %}
+          <a
+            class="project-repository"
+            href="{{ project.repository | escape }}"
+            rel="noopener"
+            aria-label="{{ project.title | escape }} on GitHub"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        {% endif %}
+      </div>
+      <p class="project-description">{{ project.summary | default: project.description | escape }}</p>
+    </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,12 @@
+- title: About Me
+  id: about-me
+- title: News
+  id: news
+- title: Publications
+  id: publications
+- title: Honors & Awards
+  id: honors-awards
+- title: Projects
+  id: projects
+- title: Service
+  id: service

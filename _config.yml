@@ -2,15 +2,16 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: Zhezheng Hao # the website title (if blank, full name will be used instead)
 first_name: Zhezheng
 middle_name:
 last_name: Hao
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic homepage. Ph.D. student interested in AI and Data Mining.
+  Zhezheng Hao — Ph.D. student at Zhejiang University. Research in Agentic AI and Experience Learning.
 footer_text: ""
 keywords: academic, personal-homepage, AI, machine-learning, data-mining
+timezone: Asia/Shanghai
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: # no favicon emoji
 
@@ -94,7 +95,7 @@ lsi: false # produce an index for related posts
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: true
@@ -124,17 +125,7 @@ disqus_shortname: # put your disqus shortname
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-    categories: [external-posts]
-    tags: [medium]
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
-    categories: [external-posts]
-    tags: [google]
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -199,6 +190,15 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/
+  - 编辑方式.md
+  - QUICKSTART.md
+  - ANALYTICS.md
+  - SEO.md
+  - TROUBLESHOOTING.md
+  - licenses/
 keep_files:
   - CNAME
   - .nojekyll

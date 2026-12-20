@@ -1,5 +1,5 @@
 ---
-layout: about
+layout: acad-about
 title: Home
 permalink: /
 subtitle:
@@ -35,17 +35,27 @@ academic_service:
     - etc.
   pc_members:
     - AAAI
+    - WWW
+honors_awards:
+  - title: "ACL 2026 Outstanding Paper Award"
+    highlight: true
+  - title: "CAST Young Sci-Tech Talent Cultivation Program for Doctoral Students"
+  - title: "Zhejiang Provincial Natural Science Foundation “Xinmiao” Doctoral Program (PI)"
+  - title: "National Scholarship ×2"
+  - title: "MCM First Prize"
+  - title: "Provincial First Prize in Mathematics Competition"
+  - title: "BYD Scholarship"
 ---
 
-I am a 1st-year Ph.D. student at ZLST lab in **Zhejiang University** supervised by [Prof. Jiawei Chen](https://jiawei-chen.github.io/). Previously, I received my M.S. degree from Northwestern Polytechnical University in 2025 under the supervision of [Prof. Feiping Nie](https://scholar.google.com/citations?user=2oB4nAIAAAAJ&hl=en). I am the core contributor of [ReCreate](https://github.com/zz-haooo/ReCreate), [MindOS](https://github.com/GeminiLight/MindOS) and [Meta-Team](https://github.com/zz-haooo/Meta-Team). I am currently a research intern at **Codebuddy Team, Tencent**.
+I am a 2nd-year Ph.D. student at ZLST lab in **Zhejiang University** supervised by [Prof. Jiawei Chen](https://jiawei-chen.github.io/). Previously, I received my M.S. degree from Northwestern Polytechnical University in 2025 under the supervision of [Prof. Feiping Nie](https://scholar.google.com/citations?user=2oB4nAIAAAAJ&hl=en). I am the core contributor of [ReCreate](https://github.com/zz-haooo/ReCreate), [MindOS](https://github.com/GeminiLight/MindOS) and [Meta-Team](https://github.com/zz-haooo/Meta-Team). I am currently a research intern in the **Qingyun Program** at **Workbuddy Team, Tencent**.
 
-My research interests include **Agentic AI** and **Foundation Models**, particularly in:
+My research interests include **Agentic AI** and **Experience Learning**, particularly in:
 
-- 🤖 **Agent Reasoning**, **Agent Team**, **Context Engineering** and **Agent Memory**
+- 🤖 **Agent Reasoning**, **Multi-Agent Systems**, **Context Engineering** and **Agent Memory**
 - 🧠 **Large Language Model**, **Post-training** and **Reinforcement Learning**
 
 💡 I am passionate about fundamental research that sparks new thinking on cutting-edge problems and practical engineering that inspires real-world applications.
 
-🔬 Recently, I focus on **Agent's experience learning** and **continual learning** in real-world interaction.
+🔬 Recently, I focus on **agent's experience learning** and **continual learning** in real-world interaction.
 
 💌 Please feel free to contact me if you would like to explore potential discussions or collaborations.

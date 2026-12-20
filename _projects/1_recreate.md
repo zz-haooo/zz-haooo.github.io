@@ -1,7 +1,9 @@
 ---
-layout: page
+layout: acad-page
 title: ReCreate
 description: Reasoning and Creating Domain Agents Driven by Experience. Accepted at ACL 2026.
+repository: https://github.com/zz-haooo/ReCreate
+summary: Learning from execution experience to automatically create and adapt domain agents.
 img:
 importance: 1
 category: work

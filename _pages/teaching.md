@@ -1,10 +1,6 @@
 ---
-layout: page
+layout: acad-redirect
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources.
-nav: false # nav: true
-nav_order: 6
+redirect_to: /
+sitemap: false
 ---
-
-{% include courses.liquid %}

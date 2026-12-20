@@ -1,7 +1,7 @@
 ---
-layout: page
-title: news
+layout: acad-page
+title: News
 permalink: /news/
 ---
 
-{% include news.liquid %}
+{% include acad-news.liquid %}

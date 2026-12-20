@@ -4,7 +4,7 @@ cv:
   email: haozhezheng@outlook.com
   location: Zhejiang University, Hangzhou, China
   image: ""
-  summary: Ph.D. student at Zhejiang University interested in Agentic AI and Foundation Models.
+  summary: Ph.D. student at Zhejiang University interested in Agentic AI and Experience Learning.
 
   social_networks:
     - network: GitHub
@@ -21,7 +21,7 @@ cv:
         end_date: Present
         highlights:
           - "Supervisor: Prof. Jiawei Chen"
-          - "Research: Agentic AI, Foundation Models, RLVR"
+          - "Research: Agentic AI, Experience Learning, RLVR"
 
       - institution: Northwestern Polytechnical University (NWPU)
         location: Xi'an, China

@@ -1,0 +1,43 @@
+{% comment %}
+  Usage: {% include acad-publications.liquid %}; opt in to search with search=true,
+  or show core first-author / co-first-author papers with selected=true.
+  CSS contract: .acad-publications scopes Scholar's ol.bibliography / li wrappers.
+  .pub-heading contains .pub-venue (.pub-badge + .pub-year) and .pub-title.
+  .pub-authors, .pub-meta, .pub-contribution, .pub-links, and .pub-abstract follow.
+  Preserve [hidden] on list items, year headings, lists, and empty status.
+  details uses its native [open]; the Acad layout loads acad-publications.js once.
+{% endcomment %}
+{% capture pub_instance %}{% increment acad_publications_instance %}{% endcapture %}
+{% assign pub_input_id = pub_instance | strip | prepend: 'acad-publications-search-' %}
+<div class="acad-publications" data-acad-publications>
+  {% if include.search == true %}
+    <div class="pub-search">
+      <label for="{{ pub_input_id }}">Search publications</label>
+      <input
+        id="{{ pub_input_id }}"
+        class="pub-search-input"
+        type="search"
+        data-pub-search-input
+        placeholder="Title, author, venue, or year"
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="{{ pub_input_id }}-list"
+        aria-describedby="{{ pub_input_id }}-count"
+      >
+      <p id="{{ pub_input_id }}-count" class="pub-search-count" data-pub-count role="status" aria-live="polite" aria-atomic="true">
+        {% bibliography_count --query @* %} publications
+      </p>
+    </div>
+  {% endif %}
+  <div class="pub-list" id="{{ pub_input_id }}-list" data-pub-list>
+    {% if include.selected == true %}
+      {% comment %}Core first-author and co-first-author papers; keep this list in sync with _bibliography/papers.bib.{% endcomment %}
+      {% bibliography --template acad-bib --query @*[key=hao2027localized || key=liu2026mmpo || key=zou2026sgpo || key=hao2026entropy || key=hao2026recreate || key=xin2026simmtc || key=wang2026scheduling || key=wang2026frontiervideo || key=wang2026agenticartifact || key=yang2026matching || key=hao2026evolve || key=wang2026scaling || key=hao2024multiclass || key=hao2024expansive || key=hao2023ensemble || key=hao2023multiview] --group_by none %}
+    {% else %}
+      {% bibliography --template acad-bib --query @* --group_by year %}
+    {% endif %}
+  </div>
+  {% if include.search == true %}
+    <p class="pub-empty" data-pub-empty hidden>No publications match your search. Try another term or clear the search field.</p>
+  {% endif %}
+</div>
