@@ -7,6 +7,23 @@
   --link: #224b8d;
   --line: #ededee;
   --muted: #666d73;
+  --bg: #fff;
+  --bg-header: rgba(255, 255, 255, 0.98);
+  --bg-soft: #f8fafc;
+  --link-hover: #142f59;
+  --focus: #407abb;
+  --nav: #666d73;
+  --border: #c8cdd2;
+  --border-soft: #d9dcdf;
+  --avatar-ring: #f1f2f3;
+  --quote: #cad9ec;
+  --marker: #777;
+  --strong: #333;
+  --badge-bg: #224b8d;
+  --badge-text: #fff;
+  --highlight: #c00000;
+  --footer: #747a80;
+  --button-border: #ccd5e3;
   --page: 1280px;
 }
 * {
@@ -18,7 +35,7 @@ html {
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--text);
   font-family: "Trebuchet MS", Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -30,13 +47,13 @@ a {
   text-underline-offset: 2px;
 }
 a:hover {
-  color: #142f59;
+  color: var(--link-hover);
 }
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 3px solid #407abb;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -91,7 +108,7 @@ article[id],
   top: -70px;
   left: 16px;
   padding: 10px;
-  background: white;
+  background: var(--bg);
   z-index: 100;
 }
 .skip-link:focus {
@@ -100,7 +117,7 @@ article[id],
 .masthead {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--bg-header);
   border-bottom: 1px solid var(--line);
   z-index: 20;
 }
@@ -114,7 +131,7 @@ article[id],
   padding: 0 24px;
 }
 .nav-wrap a {
-  color: #666d73;
+  color: var(--nav);
   text-decoration: none;
   display: block;
   padding: 18px 0;
@@ -126,7 +143,7 @@ article[id],
   color: var(--link);
 }
 .nav-wrap a[aria-current] {
-  box-shadow: inset 0 -3px #224b8d;
+  box-shadow: inset 0 -3px var(--link);
 }
 .site-name {
   flex-shrink: 0;
@@ -143,8 +160,8 @@ article[id],
 }
 .nav-toggle {
   display: none;
-  border: 1px solid #d9dcdf;
-  background: white;
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
   border-radius: 3px;
   padding: 6px 10px;
   color: var(--text);
@@ -176,7 +193,7 @@ article[id],
   object-position: center;
   border-radius: 50%;
   padding: 5px;
-  border: 1px solid #f1f2f3;
+  border: 1px solid var(--avatar-ring);
 }
 .author-name {
   font-size: 22px;
@@ -296,7 +313,7 @@ main {
   margin-bottom: 18px;
 }
 .bibliography > li::marker {
-  color: #777;
+  color: var(--marker);
 }
 h2.bibliography,
 h3.bibliography {
@@ -310,8 +327,8 @@ h3.bibliography {
 }
 .pub-venue {
   display: inline-block;
-  background: #224b8d;
-  color: white;
+  background: var(--badge-bg);
+  color: var(--badge-text);
   font-size: 11px;
   font-weight: 700;
   padding: 1px 5px;
@@ -330,7 +347,7 @@ h3.bibliography {
   margin-top: 3px;
 }
 .pub-authors strong {
-  color: #333;
+  color: var(--strong);
 }
 .pub-authors sup {
   font-size: 10px;
@@ -357,8 +374,8 @@ h3.bibliography {
 .pub-abstract p {
   margin: 6px 0 0;
   padding: 8px 12px;
-  border-left: 2px solid #cad9ec;
-  background: #f8fafc;
+  border-left: 2px solid var(--quote);
+  background: var(--bg-soft);
   line-height: 1.65;
 }
 .pub-annotation {
@@ -377,9 +394,9 @@ h3.bibliography {
 .publication-search input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #c8cdd2;
+  border: 1px solid var(--border);
   border-radius: 3px;
-  background: white;
+  background: var(--bg);
   color: var(--text);
 }
 .publication-count,
@@ -414,13 +431,13 @@ h3.bibliography {
 }
 .award-highlight,
 .pub-venue-highlight {
-  color: #c00000;
+  color: var(--highlight);
   font-weight: 700;
 }
 .site-footer {
   border-top: 1px solid var(--line);
   font-size: 12px;
-  color: #747a80;
+  color: var(--footer);
   margin-top: 40px;
   padding: 18px 0 28px;
 }
@@ -436,7 +453,7 @@ h3.bibliography {
 .download-link {
   display: inline-block;
   padding: 10px 16px;
-  border: 1px solid #ccd5e3;
+  border: 1px solid var(--button-border);
   border-radius: 3px;
   text-decoration: none;
   font-weight: 600;
@@ -644,8 +661,8 @@ h3.bibliography {
 .pub-abstract-content {
   padding: 8px 12px;
   margin-top: 6px;
-  background: #f8fafc;
-  border-left: 2px solid #cad9ec;
+  background: var(--bg-soft);
+  border-left: 2px solid var(--quote);
   line-height: 1.65;
 }
 .pub-search {
@@ -660,10 +677,10 @@ h3.bibliography {
 .pub-search-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #c8cdd2;
+  border: 1px solid var(--border);
   border-radius: 3px;
   color: var(--text);
-  background: #fff;
+  background: var(--bg);
 }
 .pub-search-count,
 .pub-empty {
@@ -718,4 +735,81 @@ ol.bibliography {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.55;
+}
+
+/* Dark theme: applied by the inline script in the layout (saved choice or system setting). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #c9d1d9;
+  --link: #79a6e8;
+  --line: #2b3138;
+  --muted: #9aa4ae;
+  --bg: #16191d;
+  --bg-header: rgba(22, 25, 29, 0.97);
+  --bg-soft: #1f242a;
+  --link-hover: #a9c7f2;
+  --focus: #79a6e8;
+  --nav: #a3acb5;
+  --border: #3a424b;
+  --border-soft: #3a424b;
+  --avatar-ring: #2b3138;
+  --quote: #3b5578;
+  --marker: #8b949e;
+  --strong: #e6edf3;
+  --badge-bg: #2f5ea8;
+  --badge-text: #fff;
+  --highlight: #ff6b6b;
+  --footer: #8b949e;
+  --button-border: #3a424b;
+}
+:root[data-theme="dark"] img {
+  filter: brightness(0.92);
+}
+.theme-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--nav);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .theme-toggle {
+    order: 1;
+    width: 32px;
+    height: 32px;
+  }
+  .nav-toggle {
+    order: 2;
+  }
+  .nav-links {
+    order: 3;
+  }
 }

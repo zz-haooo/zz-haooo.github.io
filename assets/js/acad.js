@@ -1,4 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    const root = document.documentElement;
+    const sync = () => themeToggle.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
+    sync();
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      sync();
+    });
+    if (window.matchMedia) {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (event) => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        if (saved) return;
+        root.setAttribute("data-theme", event.matches ? "dark" : "light");
+        sync();
+      });
+    }
+  }
   const nav = document.querySelector(".nav-wrap");
   const toggle = document.querySelector(".nav-toggle");
   const list = document.querySelector(".nav-links");
