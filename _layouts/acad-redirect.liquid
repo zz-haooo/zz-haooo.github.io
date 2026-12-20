@@ -1,14 +1,23 @@
 <!doctype html>
+{%- if page.redirect_to contains '://' -%}
+  {%- assign redirect_url = page.redirect_to -%}
+  {%- assign redirect_canonical = page.redirect_to -%}
+  {%- assign redirect_label = page.redirect_label | default: 'Continue' -%}
+{%- else -%}
+  {%- assign redirect_url = page.redirect_to | relative_url -%}
+  {%- assign redirect_canonical = page.redirect_to | absolute_url -%}
+  {%- assign redirect_label = 'Continue to Zhezheng Hao’s homepage' -%}
+{%- endif -%}
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+    <meta http-equiv="refresh" content="0; url={{ redirect_url }}">
     <title>Page moved · Zhezheng Hao</title>
-    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <link rel="canonical" href="{{ redirect_canonical }}">
   </head>
   <body>
-    <p>This page has moved. <a href="{{ page.redirect_to | relative_url }}">Continue to Zhezheng Hao’s homepage</a>.</p>
+    <p>This page has moved. <a href="{{ redirect_url }}">{{ redirect_label }}</a>.</p>
   </body>
 </html>

@@ -1,9 +1,8 @@
 ---
-layout: acad-page
+layout: acad-redirect
 permalink: /publications/
 title: Publications
-nav: false
-nav_order: 2
+redirect_to: https://scholar.google.com/citations?user=edqeUrkAAAAJ
+redirect_label: Continue to Zhezheng Hao’s Google Scholar profile
+sitemap: false
 ---
-
-{% include acad-publications.liquid search=true %}
