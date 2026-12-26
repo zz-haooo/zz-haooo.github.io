@@ -41,7 +41,7 @@ honors_awards:
     highlight: true
   - title: "CAST Young Sci-Tech Talent Cultivation Program for Doctoral Students"
   - title: "Zhejiang Provincial Natural Science Foundation “Xinmiao” Doctoral Program (PI)"
-  - title: "National Scholarship ×2"
+  - title: "National Scholarship"
   - title: "MCM First Prize"
   - title: "Provincial First Prize in Mathematics Competition"
   - title: "BYD Scholarship"

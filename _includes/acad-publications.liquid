@@ -32,7 +32,7 @@
   <div class="pub-list" id="{{ pub_input_id }}-list" data-pub-list>
     {% if include.selected == true %}
       {% comment %}Core first-author and co-first-author papers; keep this list in sync with _bibliography/papers.bib.{% endcomment %}
-      {% bibliography --template acad-bib --query @*[key=hao2027localized || key=liu2026mmpo || key=zou2026sgpo || key=hao2026entropy || key=hao2026recreate || key=xin2026simmtc || key=wang2026scheduling || key=wang2026frontiervideo || key=wang2026agenticartifact || key=yang2026matching || key=hao2026evolve || key=wang2026scaling || key=hao2024multiclass || key=hao2024expansive || key=hao2023ensemble || key=hao2023multiview] --group_by none %}
+      {% bibliography --template acad-bib --query @*[key=hao2027localized || key=liu2026mmpo || key=zou2026sgpo || key=hao2026entropy || key=hao2026recreate || key=xin2026simmtc || key=wang2026scheduling || key=wang2026frontiervideo || key=wang2026agenticartifact || key=yang2026epic || key=yang2026matching || key=hao2026evolve || key=wang2026scaling || key=hao2024multiclass || key=hao2024expansive || key=hao2023ensemble || key=hao2023multiview] --group_by none %}
     {% else %}
       {% bibliography --template acad-bib --query @* --group_by year %}
     {% endif %}
